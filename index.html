@@ -1,364 +1,251 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>企業全域 AI 數位轉型藍圖 - 14部門專屬路徑版</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #2563EB;
-            --accent-color: #0EA5E9;
-            --bg-color: #F8FAFC;
-            --sidebar-bg: #FFFFFF;
-            --card-bg: #FFFFFF;
-            --text-main: #1E293B;
-            --text-muted: #64748B;
-            --danger-bg: #FEF2F2;
-            --danger-text: #DC2626;
-            --success-bg: #F0FDF4;
-            --success-text: #16A34A;
-            --border-color: #E2E8F0;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans TC', sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
-
-        .sidebar { width: 320px; background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 25px 15px; z-index: 10; box-shadow: 2px 0 10px rgba(0,0,0,0.02); overflow-y: auto; }
-        .header-title { font-size: 1.3rem; font-weight: 900; color: var(--primary-color); margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #EFF6FF; text-align: center; }
-        .nav-group { margin-bottom: 20px; }
-        .nav-group-title { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; padding-left: 10px; letter-spacing: 1px; }
-        .dept-btn { width: 100%; background: transparent; border: 1px solid transparent; padding: 10px 15px; text-align: left; cursor: pointer; border-radius: 8px; margin-bottom: 5px; font-size: 0.95rem; font-weight: 600; transition: all 0.2s; color: var(--text-main); }
-        .dept-btn:hover { background-color: #F1F5F9; }
-        .dept-btn.active { background-color: #EFF6FF; color: var(--primary-color); border: 1px solid #BFDBFE; font-weight: 800; }
-
-        .main-content { flex: 1; padding: 40px; overflow-y: auto; background-image: radial-gradient(#E2E8F0 1px, transparent 1px); background-size: 24px 24px; }
-        .content-header { background: var(--card-bg); padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); }
-        .content-header h1 { font-size: 2rem; font-weight: 900; margin-bottom: 10px; color: var(--text-main); }
-        .content-header p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
-
-        .level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 30px; padding-bottom: 50px; }
-        .phase-header { grid-column: 1 / -1; padding: 15px 20px; background: #F8FAFC; border-left: 6px solid var(--primary-color); font-weight: 800; font-size: 1.2rem; border-radius: 0 8px 8px 0; margin: 20px 0 10px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); color: var(--text-main); }
-        
-        .card { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 10px rgba(0,0,0,0.03); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s ease; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.06); }
-        .card-top { height: 6px; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); }
-        .card-body { padding: 25px; flex: 1; display: flex; flex-direction: column; }
-        .lvl-tag { display: inline-block; background: #EFF6FF; color: var(--primary-color); padding: 5px 14px; border-radius: 20px; font-weight: 900; font-size: 0.85rem; margin-bottom: 15px; align-self: flex-start; }
-        .card-title { font-size: 1.4rem; font-weight: 900; margin-bottom: 15px; color: var(--text-main); }
-        .section { margin-bottom: 15px; }
-        .section-label { font-size: 0.85rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; display: block; }
-        .section-text { font-size: 0.95rem; line-height: 1.5; color: var(--text-main); }
-        .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
-        .tag { background: #F1F5F9; color: #475569; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid #E2E8F0; }
-        .pain-points { background: var(--danger-bg); border-left: 4px solid var(--danger-text); padding: 12px; border-radius: 0 8px 8px 0; margin-top: 10px; }
-        .pain-points ul { padding-left: 20px; color: var(--danger-text); font-size: 0.9rem; margin: 0; line-height: 1.5; }
-        .action-box { background: var(--success-bg); border: 1px solid #BBF7D0; padding: 15px; border-radius: 12px; margin-top: auto; }
-        .action-title { font-size: 0.9rem; font-weight: 800; color: var(--success-text); margin-bottom: 5px; }
-        .action-text { font-size: 0.9rem; color: #15803D; line-height: 1.5; }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球戶外運動品牌（防水透濕／貼合布）銷售與成長趨勢預測（2026-2028）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #dbe3ee;
+      --accent: #1d4ed8;
+      --accent-2: #0ea5e9;
+      --ok: #166534;
+      --warn: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top right, #dbeafe 0%, var(--bg) 38%);
+      line-height: 1.55;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 28px 20px 60px; }
+    .hero {
+      background: linear-gradient(130deg, #0f172a 0%, #1e3a8a 55%, #0369a1 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    .hero p { margin: 0; color: #e2e8f0; }
+    .badge-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.12);
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .86rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.3fr .7fr; gap: 16px; margin-top: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(15,23,42,.04);
+    }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    h3 { margin: 0 0 8px; font-size: 1rem; }
+    .muted { color: var(--muted); }
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kpi .item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fbff;
+    }
+    .kpi .label { font-size: .83rem; color: var(--muted); }
+    .kpi .value { font-size: 1.08rem; font-weight: 800; margin-top: 2px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; }
+    th { background: #f8fafc; }
+    .pos { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .resources li { margin: 8px 0; }
+    .resources a { color: var(--accent); text-decoration: none; }
+    .resources a:hover { text-decoration: underline; }
+    .footnote { font-size: .83rem; color: var(--muted); margin-top: 8px; }
+    .section-title { margin: 20px 0 10px; font-size: 1.2rem; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <section class="hero">
+      <h1>全球戶外運動品牌（防水透濕 / 貼合布）銷售與成長趨勢預測</h1>
+      <p>基準日：<strong>2026-04-28</strong>｜預測區間：<strong>2026~2028 年度</strong>｜資料來源以品牌官網、投資人關係頁、SEC/財報與市場研究摘要彙整。</p>
+      <div class="badge-row">
+        <span class="badge">關注品類：防水透濕外套、貼合布機能層、機能鞋款</span>
+        <span class="badge">幣別：USD 十億（B）</span>
+        <span class="badge">更新時間：2026-04-28</span>
+      </div>
+    </section>
 
-    <div class="sidebar" id="sidebar">
-        <div class="header-title">NEXUS MATRIX<br><span style="font-size:0.7rem; color:var(--text-muted);">14 部門 AI 轉型全域系統</span></div>
-    </div>
+    <section class="grid-2">
+      <article class="card">
+        <h2>市場與品牌摘要（可作為簡報首頁）</h2>
+        <p class="muted">功能性防水透濕紡織市場仍在擴張，外部研究多落在 <strong>5%~6% CAGR</strong> 區間。品牌端看，Arc'teryx 與 Salomon 仍屬高成長，The North Face 與 Columbia 屬穩健型成長，Timberland 在 Outdoor 版圖中偏中速恢復。</p>
+        <div class="kpi">
+          <div class="item"><div class="label">2025 全球防水透濕紡織市場</div><div class="value">~USD 2.29B</div></div>
+          <div class="item"><div class="label">2031 市場預估</div><div class="value">~USD 3.10B</div></div>
+          <div class="item"><div class="label">市場 CAGR（2026-2031）</div><div class="value">~5.13%</div></div>
+          <div class="item"><div class="label">樣本品牌數</div><div class="value">5 大品牌</div></div>
+        </div>
+        <p class="footnote">市場數字採用 Mordor Intelligence 公開摘要（非公司審計財報）。品牌數字優先採用公司公告與年度報告。</p>
+      </article>
 
-    <div class="main-content">
-        <div id="content-header" class="content-header"></div>
-        <div id="level-grid" class="level-grid"></div>
-    </div>
+      <article class="card">
+        <h2>預測方法（簡版）</h2>
+        <ol class="muted">
+          <li>以最近一期可核對的品牌/事業體營收為基準值。</li>
+          <li>優先納入公司給出的 2026 年展望區間（如 Columbia 1%~3%）。</li>
+          <li>2027-2028 以品牌近年增速、通路擴張、技術產品動能做情境平滑。</li>
+        </ol>
+        <p class="warn">注意：本頁是「決策前研究儀表板」，不是投資建議。</p>
+      </article>
+    </section>
 
-    <script>
-        const matrixData = [
-            {
-                category: "運籌與產銷管理類",
-                depts: [
-                    { id: "pmc", name: "PMC部 (生管/物控)", desc: "負責全廠產銷平衡、缸期安排與物料跟催。轉型重點：自動排程與防呆調度。" },
-                    { id: "procurement", name: "採購室", desc: "主導胚布、染化料及設備尋商議價。轉型重點：行情預測與自動詢比議。" },
-                    { id: "warehouse", name: "資材倉儲部", desc: "管理胚布、成品及化學品物流與溫濕度管控。轉型重點：智能儲位與動態盤點。" }
-                ]
-            },
-            {
-                category: "研發與設計技術類",
-                depts: [
-                    { id: "rd", name: "研發處 (R&D)", desc: "開發新型機能布料與高透氣防水塗佈配方。轉型重點：虛擬打樣與配方生成。" },
-                    { id: "lab", name: "實驗室/品保室", desc: "負責 Lab Dip 對色、色牢度測試與成品驗布。轉型重點：AI 視覺驗布與數據直連。" },
-                    { id: "design", name: "神采設計中心", desc: "承接成衣款式設計與版型開發。轉型重點：3D 視覺化與風格一鍵生成。" }
-                ]
-            },
-            {
-                category: "營業與市場行銷類",
-                depts: [
-                    { id: "sales", name: "國內外業務處", desc: "接洽國際品牌客戶(如運動品牌)與訂單開發。轉型重點：智慧客情分析與報價模型。" },
-                    { id: "marketing", name: "整合行銷設計中心", desc: "S.Cafe 等品牌推廣、展覽企劃與數位資產。轉型重點：多語系內容創作與趨勢分析。" },
-                    { id: "pr", name: "品牌公關部", desc: "維護企業聲譽、發佈 ESG 成果與媒體溝通。轉型重點：輿情監控與自動化新聞稿。" }
-                ]
-            },
-            {
-                category: "經營管理與行政後勤類",
-                depts: [
-                    { id: "hr", name: "人資部", desc: "負責招募、教育訓練(如 TPM)與薪酬考勤。轉型重點：人才畫像與 AI 智能排班。" },
-                    { id: "finance", name: "財務行政處", desc: "資金調度、帳務結算與預算控管。轉型重點：RPA 自動拋帳與異常現金流預警。" },
-                    { id: "it", name: "資訊室 (IT)", desc: "ERP(TIPTOP)維護、資安與數位基礎建設。轉型重點：自動報修派單與 AI 代碼輔助。" },
-                    { id: "gm", name: "總經理與 ESG 室", desc: "集團戰略目標、碳盤查與永續報告書編製。轉型重點：碳排大數據追蹤與戰略沙盤推演。" }
-                ]
-            },
-            {
-                category: "現場生產管理類",
-                depts: [
-                    { id: "production", name: "現場生產單位", desc: "現場課級主管、文書人員，負責機台參數與交班。轉型重點：無紙化報工與 AI 異常排除建議。" }
-                ]
-            }
-        ];
+    <h2 class="section-title">全球前 5 大品牌趨勢預測（2026-2028）</h2>
+    <section class="card">
+      <canvas id="brandChart" height="110"></canvas>
+    </section>
 
-        // 14 個部門獨立的 10 級資料庫
-        const levelDataSets = {
-            "pmc": [
-                { lvl: 1, name: "白板調度期", characteristic: "生管依賴現場白板排定染缸與貼合機順序。", tools: ["紙筆", "白板"], pain: "急單插單時，擦掉重寫容易漏通知後段製程。", action: "廢除白板，改用電子表格統一記錄排程。" },
-                { lvl: 2, name: "單機排程期", characteristic: "使用 Excel 進行工單排序，生管與物控檔案獨立。", tools: ["基礎 Excel"], pain: "生管排好生產，物控才發現缺染料或膜材。", action: "整合生管與物控表格，建立 VLOOKUP 庫存檢核。" },
-                { lvl: 3, name: "產銷平衡期", characteristic: "透過函數產出跨部門產銷協調表。", tools: ["進階 Excel"], pain: "資料量大時 Excel 常當機，運算緩慢。", action: "開始使用 VBA 或 Power Query 匯入 ERP 數據。" },
-                { lvl: 4, name: "報表自動化", characteristic: "一鍵抓取 ERP(如 TIPTOP) 數據產出 WIP 報表。", tools: ["VBA"], pain: "只有在辦公室打開電腦才能看進度。", action: "將排程與 WIP 數據上雲，導入 GAS/AppSheet。" },
-                { lvl: 5, name: "雲端看板期", characteristic: "PMC 可從手機 App 看到現場各機台實時完工數。", tools: ["AppSheet"], pain: "異常發生時(如洗缸延誤)，系統不會主動通知。", action: "設定關鍵交期延遲的自動 Email/LINE 告警。" },
-                { lvl: 6, name: "瓶頸視覺化", characteristic: "戰情看板自動標示稼動率低下或積壓的製程段。", tools: ["Power BI"], pain: "面對複雜特急單，依然依賴資深經理人腦重排。", action: "將排程限制(如：淺色先染再深色)規則化。" },
-                { lvl: 7, name: "AI 輔助溝通", characteristic: "利用 AI 翻譯國外客戶交期特殊要求並轉化為內部工單備註。", tools: ["Gemini"], pain: "AI 無法理解公司機台的真實產能限制。", action: "建立「排程規則知識庫」，讓 AI 讀懂 SOP。" },
-                { lvl: 8, name: "排程知識大腦", characteristic: "AI 掌握染整與貼合的耗損率，能提出衝突解決方案。", tools: ["NotebookLM"], pain: "生管仍需手動將 AI 建議鍵入 ERP。", action: "開發 API 讓演算法直接生成建議排程表。" },
-                { lvl: 9, name: "預測型運籌", characteristic: "演算法根據歷史交期、節慶預測未來塞車節點。", tools: ["Python", "ML"], pain: "跨廠區(神采/聚紡)物流仍需人工確認調度。", action: "整合集團全域數據，授權 AI 處理跨廠排程。" },
-                { lvl: 10, name: "AI Agent 總生管", characteristic: "AI 自主與業務確認 LT，自動拋轉工單並排定最佳無人排程。", tools: ["AI Agent"], pain: "無。", action: "PMC 團隊轉型為產銷策略規劃師。" }
-            ],
-            "procurement": [
-                { lvl: 1, name: "紙本詢價期", characteristic: "打電話或傳真向供應商詢問胚布與染料價格。", tools: ["傳真", "電話"], pain: "比價曠日廢時，歷史價格難以追溯。", action: "將所有詢價與供應商名單建立 Excel 表格。" },
-                { lvl: 2, name: "電子記錄期", characteristic: "採購單與報價單統一存在個人電腦資料夾。", tools: ["Excel", "Word"], pain: "採購員請假時，代班人員找不到最新底價。", action: "建立雲端共享的採購資料庫與料號對照。" },
-                { lvl: 3, name: "歷史比價期", characteristic: "透過 Excel 樞紐分析，看出特定染料的歷史價格波動。", tools: ["進階 Excel"], pain: "採購申請流程(PR)仍需人工傳遞紙本簽核。", action: "推動採購申請電子化簽核流程。" },
-                { lvl: 4, name: "流程自動化", characteristic: "請購單核准後，自動生成制式採購單(PO)發給廠商。", tools: ["VBA", "ERP"], pain: "供應商交期延誤時，系統缺乏主動追蹤機制。", action: "導入無代碼工具建立廠商交期回報系統。" },
-                { lvl: 5, name: "供應商協作期", characteristic: "供應商可透過 AppSheet 介面回報預計交貨日。", tools: ["AppSheet"], pain: "供應商品質良率(如：胚布瑕疵)缺乏量化分析。", action: "整合品保 IQC 數據，建立供應商計分卡。" },
-                { lvl: 6, name: "採購戰情室", characteristic: "儀表板呈現各原料佔比、供應商達交率與成本趨勢。", tools: ["Power BI"], pain: "只能看過去的成本，無法預防未來的漲價。", action: "引入外部總體經濟大數據與 AI 預測。" },
-                { lvl: 7, name: "AI 輔助議價", characteristic: "AI 協助撰寫跨國採購談判信件、翻譯國際合約。", tools: ["Gemini"], pain: "AI 不懂公司對特殊膜材的規格底線。", action: "建立內部採購規格與法務合約知識庫。" },
-                { lvl: 8, name: "採購智庫 (RAG)", characteristic: "AI 可快速比對新合約與歷史合約的條款差異及風險。", tools: ["NotebookLM"], pain: "何時下單仍憑採購主管的經驗判斷。", action: "訓練 AI 抓取原油/棉花期貨盤價進行分析。" },
-                { lvl: 9, name: "動態預測採購", characteristic: "AI 綜合期貨價格與內部消耗率，建議最佳下單時間與數量。", tools: ["ML 模型"], pain: "例行性機物料(MRO)仍佔用採購大量時間。", action: "授權 AI 自動處理低金額例行採購。" },
-                { lvl: 10, name: "自動詢比議 Agent", characteristic: "AI 代理人自主向多方供應商發送 RFQ，完成比價並推薦最佳供應商。", tools: ["AI Agent"], pain: "無。", action: "採購轉型為供應鏈風險管理與策略夥伴開發。" }
-            ],
-            "warehouse": [
-                { lvl: 1, name: "實體帳本期", characteristic: "倉管員用手寫料卡記錄胚布進出，月底盤點靠人工數卷。", tools: ["手寫料卡", "紙本"], pain: "帳物不符嚴重，常找不到特定批號的布卷。", action: "全面停用手寫卡，要求資料必須入電腦。" },
-                { lvl: 2, name: "單機登錄期", characteristic: "收發料後在辦公室 Excel 鍵入數據。", tools: ["基礎 Excel"], pain: "現場發料與辦公室登錄存在 2 小時以上的時間差。", action: "建立標準化儲位編碼 (如 A區-第2排-第3層)。" },
-                { lvl: 3, name: "基礎條碼期", characteristic: "使用簡單的條碼掃描器連接電腦，減少鍵盤輸入錯誤。", tools: ["條碼掃描器"], pain: "掃描器受限於線材，無法在偌大倉庫靈活移動。", action: "升級無線設備或導入手機掃碼方案。" },
-                { lvl: 4, name: "行動盤點期", characteristic: "倉管員拿盤點機/手機在現場掃碼，數據直接拋轉 ERP。", tools: [" PDA", "AppSheet"], pain: "化學藥劑的先進先出(FIFO)仍靠人工注意標籤。", action: "在系統中加入效期管理與自動 FIFO 提示。" },
-                { lvl: 5, name: "雲端儲位期", characteristic: "系統能明確指出某卷 S.Cafe 胚布在具體哪個儲位。", tools: ["WMS"], pain: "無效搬運多，常把大貨放在最難拿的深處。", action: "分析出入庫頻率，重劃 ABC 倉儲動線。" },
-                { lvl: 6, name: "倉儲戰情室", characteristic: "視覺化呈現倉庫滿載率、呆滯料金額與溫濕度監控。", tools: ["Power BI"], pain: "面對爆倉危機，只能被動尋找外部租倉。", action: "準備導入 AI 預測未來的空間需求。" },
-                { lvl: 7, name: "AI 輔助檢索", characteristic: "倉管可用自然語言詢問 AI：「過去三個月報廢最多的化學品是？」。", tools: ["Gemini"], pain: "AI 無法主動解決現場儲位擺放的邏輯問題。", action: "建立 3D 倉儲模型與材積資料庫。" },
-                { lvl: 8, name: "智能動線大腦", characteristic: "AI 根據工單排程，建議倉管提前將明日需要的胚布移至備料區。", tools: ["演算法"], pain: "現場搬運仍完全依賴堆高機與人力。", action: "評估導入 AGV (無人搬運車) 自動檢料。" },
-                { lvl: 9, name: "預測型空間管理", characteristic: "AI 結合季節性訂單預測，動態調整成品區與半成品(WIP)區的空間配置。", tools: ["預測模型"], pain: "盤點仍需耗費週末時間。", action: "導入無人機或 AI 視覺進行夜間自動盤點。" },
-                { lvl: 10, name: "無人黑燈倉庫", characteristic: "結合 AGV、機械臂與 AI 派車系統，實現 24H 自動收發料與轉廠物流調度。", tools: ["IoT", "AGV", "AI Agent"], pain: "無。", action: "倉管員轉型為自動化設備運維與系統優化者。" }
-            ],
-            "rd": [
-                { lvl: 1, name: "手寫配方期", characteristic: "染料配方與塗佈樹脂比例記在師傅的個人筆記本上。", tools: ["筆記本", "實體布樣"], pain: "資深人員退休即流失配方；找歷史配方像大海撈針。", action: "強制要求所有打樣配方輸入電子表格。" },
-                { lvl: 2, name: "電子歸檔期", characteristic: "使用 Excel 記錄配方與基本的物性測試結果。", tools: ["基礎 Excel"], pain: "不同研發人員的表格格式不一，無法統合比較。", action: "設計統一的「研發測試標準化電子表單」。" },
-                { lvl: 3, name: "配方資料庫", characteristic: "建立標準化 Access 或 Excel 關聯表，可搜尋特定布種。", tools: ["進階 Excel"], pain: "打樣成功與失敗的紀錄缺乏關聯分析。", action: "開發記錄打翻(Lab Dip)過程的雲端工具。" },
-                { lvl: 4, name: "行動研發日誌", characteristic: "研發人員透過 AppSheet 記錄每次實驗的微調參數與結果。", tools: ["AppSheet"], pain: "實驗室數據與大貨量產的放大效應難以掌握。", action: "自動對比 Lab 數據與量產配方的良率落差。" },
-                { lvl: 5, name: "雲端協作期", characteristic: "配方進度與業務端同步，減少業務催促進度。", tools: ["GAS", "雲端硬碟"], pain: "缺乏新材料的系統性開發洞察。", action: "整合各項物性(透濕、防水)建立視覺化儀表板。" },
-                { lvl: 6, name: "研發效能視覺化", characteristic: "儀表板呈現各專案打樣次數、耗時與成功率分析。", tools: ["Power BI"], pain: "視覺化只能看到結果，無法預知新配方的特性。", action: "開始收集高質量的配方大數據訓練 AI。" },
-                { lvl: 7, name: "AI 輔助研究", characteristic: "利用 AI 快速整理最新的專利文獻或環保材質趨勢摘要。", tools: ["Gemini"], pain: "通用 AI 無法給出精準的化工分子配比建議。", action: "建置企業專屬的配方與材料知識庫 (RAG)。" },
-                { lvl: 8, name: "配方知識大腦", characteristic: "工程師向 AI 提問：「需要符合 C0 撥水且耐水壓 10K 的歷史最佳配方」。", tools: ["NotebookLM"], pain: "AI 選出配方後，仍需人工重新打樣驗證。", action: "引入專精於色彩或材料預測的機器學習模型。" },
-                { lvl: 9, name: "AI 預測配方", characteristic: "輸入客戶指定的顏色與機能，AI 自動推算最佳染劑與助劑配比。", tools: ["材料 ML 模型"], pain: "特殊新紗線仍需進行物理破壞測試。", action: "建立數位孿生(Digital Twin)物性模擬環境。" },
-                { lvl: 10, name: "虛擬自主研發", characteristic: "系統在虛擬環境中自主配比、模擬拉力/透濕測試，直接產出最佳量產參數。", tools: ["生成式材料 AI"], pain: "無。", action: "研發人員從「試錯者」轉變為「AI 模型訓練師與創新定義者」。" }
-            ],
-            "lab": [
-                { lvl: 1, name: "人工判色期", characteristic: "Lab Dip 對色、色牢度判定完全仰賴檢驗員肉眼與日光燈箱。", tools: ["燈箱", "灰色標"], pain: "每個人眼睛標準不同，容易與客戶產生對色爭議。", action: "導入電腦測色儀(Spectrophotometer)取得數據。" },
-                { lvl: 2, name: "單機測色期", characteristic: "測色儀給出 Lab 值，檢驗員將數據手動抄寫或鍵入 Excel。", tools: ["測色儀", "Excel"], pain: "手動輸入容易打錯數字；測試報告產出緩慢。", action: "使用傳輸線或腳本讓儀器數據直入電腦。" },
-                { lvl: 3, name: "數據直連期", characteristic: "拉力機、測色儀數據透過 VBA 或軟體直接寫入檢驗報告。", tools: ["VBA", "儀器軟體"], pain: "現場大貨驗布仍是人工拿著貼紙做記號。", action: "評估導入智慧驗布機取代人工目視。" },
-                { lvl: 4, name: "雲端品保期", characteristic: "品管員在現場用平板記錄疵點，數據即時同步至雲端。", tools: ["AppSheet"], pain: "品管判定標準因人而異，客訴時難以釐清。", action: "建立標準化的疵點影像資料庫。" },
-                { lvl: 5, name: "AI 驗布導入期", characteristic: "使用自動驗布機，機台能標示出破洞或經緯向異常。", tools: ["AI 驗布機"], pain: "機台常發生「誤判」，把灰塵當成疵點。", action: "收集誤判影像，與設備商合作重新訓練模型。" },
-                { lvl: 6, name: "品質戰情室", characteristic: "儀表板即時呈現各機台、各班別的良率與主要疵點分佈。", tools: ["Power BI"], pain: "只能看到良率下降，無法立即找出是哪段製程出錯。", action: "將品檢數據與 PMC 排程、現場機台參數對接。" },
-                { lvl: 7, name: "AI 報告輔助", characteristic: "利用 AI 快速將實驗室數據轉化為多語系的客戶品質報告。", tools: ["Gemini"], pain: "AI 無法主動分析出導致疵點的根本原因(Root Cause)。", action: "建立包含 SOP 與客訴歷史的品質知識大腦。" },
-                { lvl: 8, name: "品質智庫大腦", characteristic: "AI 能分析：「最近色花增加，可能與前處理機台溫度波動有關」。", tools: ["NotebookLM"], pain: "發現問題時，該批布通常已經報廢。", action: "將品質預測模型佈署到生產線前端。" },
-                { lvl: 9, name: "預測型品管", characteristic: "AI 在染色中途監測水質與溫度，預測最終色差並提前告警攔截。", tools: ["IoT", "預測模型"], pain: "依然需要人工決定布料是否降階或重修。", action: "建立 AI 自動判定等級與裁切最佳化的系統。" },
-                { lvl: 10, name: "全自動品管巡檢", characteristic: "AI 視覺系統 100% 全檢，自動判定等級、開立重修單並追溯異常源頭。", tools: ["電腦視覺 Agent"], pain: "無。", action: "品保人員轉型為品質系統設計與持續改善專家。" }
-            ],
-            "design": [
-                { lvl: 1, name: "紙本打版期", characteristic: "設計師畫手稿，打版師使用牛皮紙剪裁實體樣版。", tools: ["紙筆", "剪刀"], pain: "修改尺寸就要重畫重剪；打樣耗時且布料浪費嚴重。", action: "導入 2D 電腦打版(CAD)軟體。" },
-                { lvl: 2, name: "2D 電腦打版期", characteristic: "使用 CAD 軟體進行排馬克與版型縮放(Grading)。", tools: ["服裝 CAD"], pain: "客戶無法從 2D 線圖看出布料垂墜感與成衣效果。", action: "開始製作實體樣衣拍照，建立數位照片庫。" },
-                { lvl: 3, name: "數位圖庫期", characteristic: "設計圖與樣衣照片集中於伺服器，方便業務調閱。", tools: ["Illustrator"], pain: "每次換顏色或換布料，都需要重新製作一件實體樣衣。", action: "評估導入 3D 服裝設計軟體 (如 CLO/Browzwear)。" },
-                { lvl: 4, name: "3D 虛擬打樣期", characteristic: "在電腦上將 2D 版型縫合成 3D 虛擬樣衣，確認比例。", tools: ["CLO 3D"], pain: "3D 軟體操作門檻高，設計師需較長學習曲線。", action: "建立常用的基本版型與 3D 物料庫(如扣子、拉鍊)。" },
-                { lvl: 5, name: "數位布料套用", characteristic: "將興采研發的機能布紋理掃描建檔，直接套用於 3D 樣衣展示。", tools: ["布料掃描儀"], pain: "缺乏針對流行趨勢的大數據分析，設計偏主觀。", action: "結合市場銷售數據，找出最受歡迎的版型特徵。" },
-                { lvl: 6, name: "款式決策戰情", characteristic: "儀表板呈現各季款式的打樣次數、客戶採納率與開發成本。", tools: ["Power BI"], pain: "設計前期發想依然容易遇到靈感枯竭。", action: "導入生成式 AI 協助風格與概念發想。" },
-                { lvl: 7, name: "AI 概念生成期", characteristic: "設計師輸入文字提示，Midjourney 瞬間生成多款賽車風機能服概念圖。", tools: ["Midjourney"], pain: "AI 生成的圖無法直接轉成版型，尺寸往往不合邏輯。", action: "建立結合公司現有版型庫的 AI 訓練模型。" },
-                { lvl: 8, name: "設計智庫大腦", characteristic: "AI 能根據設計師選定的概念圖，推薦公司庫存中最適合的現成布料。", tools: ["NotebookLM"], pain: "2D 轉 3D 的過程仍需大量人工微調。", action: "導入 AI 自動生成 2D 版型與排馬克最佳化演算法。" },
-                { lvl: 9, name: "AI 自動打版期", characteristic: "確認 3D 虛擬樣衣後，AI 自動逆向精確生成生產用 2D 版型。", tools: ["AI 打版演算法"], pain: "服裝的上身合身度測試仍需真人 Model。", action: "結合人體掃描大數據，進行虛擬高精度試穿模擬。" },
-                { lvl: 10, name: "全數位孿生設計", characteristic: "AI 根據市場趨勢自主生成系列設計，完成 3D 虛擬走秀並直通工廠排程生產。", tools: ["多模態 AI Agent"], pain: "無。", action: "設計師轉變為品牌美學總監與 AI 創意詠唱者。" }
-            ],
-            "sales": [
-                { lvl: 1, name: "名片簿與展會期", characteristic: "依賴實體名片、展覽收單，報價單用 Excel 逐筆手動計算。", tools: ["名片本", "Word"], pain: "客戶跟進容易遺漏；報價速度慢容易掉單。", action: "將所有客戶資料與歷史報價匯入統一的電子表格。" },
-                { lvl: 2, name: "電子名單期", characteristic: "利用 Excel 追蹤客戶進度，使用郵件群發工具開發。", tools: ["Excel", "Email"], pain: "業務間互相不知道對方在接觸誰，容易撞客。", action: "導入基礎 CRM 系統進行客戶與商機管理。" },
-                { lvl: 3, name: "基礎 CRM 期", characteristic: "所有報價與往來紀錄都在 CRM，主管可看到銷售漏斗。", tools: ["基礎 CRM"], pain: "業務在外拜訪時，無法即時查閱最新庫存與交期。", action: "開發業務專用手機 App 查詢即時產銷數據。" },
-                { lvl: 4, name: "行動業務助理", characteristic: "業務在外用 App 查庫存，甚至直接在手機上產生報價單。", tools: ["AppSheet"], pain: "開發信件轉換率低，跨國溝通有語系障礙。", action: "串接行銷自動化工具，追蹤信件開信率。" },
-                { lvl: 5, name: "行銷自動追蹤", characteristic: "系統自動對參展客戶發送跟進信，並提醒業務聯繫熱門客戶。", tools: ["Mailchimp"], pain: "主管難以評估不同市場的整體定價策略。", action: "建立全球業績與市場價格分析儀表板。" },
-                { lvl: 6, name: "銷售戰情視覺化", characteristic: "儀表板即時呈現各國業績達成率、客戶活躍度與熱銷布種。", tools: ["Power BI"], pain: "客製化開發信與翻譯外國合約耗費大量時間。", action: "引入生成式 AI 協助多語系商務溝通。" },
-                { lvl: 7, name: "AI 多語溝通期", characteristic: "業務利用 AI 一鍵生成道地的英文/日文開發信及合約重點翻譯。", tools: ["Gemini"], pain: "AI 常搞錯自家機能布(如透濕防水)的專有名詞。", action: "建立公司產品規格與 QA 專屬知識庫。" },
-                { lvl: 8, name: "智能商務大腦", characteristic: "AI 熟知所有布料規格與檢測報告，瞬間生成應對客戶技術提問的回覆。", tools: ["NotebookLM"], pain: "最終報價折扣額度仍由業務憑經驗向上呈報。", action: "訓練 AI 報價模型，考量當下原物料與產能成本。" },
-                { lvl: 9, name: "AI 動態報價", characteristic: "AI 根據即時產能滿載率、匯率與客戶等級，給出利潤最大化的報價建議。", tools: ["動態定價模型"], pain: "時差導致跨國初步接洽仍有空窗期。", action: "授權 AI 代理人處理第一線的標準化詢價。" },
-                { lvl: 10, name: "自動拓銷 Agent", characteristic: "虛擬 AI 業務員 24H 跨國自主開發客戶、進行線上產品展示並完成初步收單。", tools: ["語音 AI Agent"], pain: "無。", action: "實體業務轉型為高階大客戶維繫與戰略結盟談判。" }
-            ],
-            "marketing": [
-                { lvl: 1, name: "紙本型錄期", characteristic: "製作精美實體布卡與紙本目錄寄送給客戶或在展會發放。", tools: ["紙本布卡", "印刷品"], pain: "更新成本極高；無法追蹤客戶到底看了哪一頁。", action: "建立官方網站與電子版產品型錄。" },
-                { lvl: 2, name: "基礎數位曝光", characteristic: "擁有企業官網，偶爾發送電子報(EDM)。", tools: ["官網後台"], pain: "網站流量低，且缺乏內容持續更新。", action: "建立社群媒體帳號(LinkedIn/FB)並規劃發文。" },
-                { lvl: 3, name: "社群行銷期", characteristic: "定期在社群平台發佈產品資訊，使用基礎軟體製圖。", tools: ["Illustrator"], pain: "想文案與做圖耗時，難以維持高頻率曝光。", action: "導入數位資產管理(DAM)集中管理行銷素材。" },
-                { lvl: 4, name: "數位資產整合", characteristic: "所有照片、展會影片與 3D 樣衣集中管理，業務可隨時取用。", tools: ["DAM 系統"], pain: "行銷活動與實際帶來的業務訂單無法掛鉤。", action: "將行銷 EDM 系統與業務的 CRM 系統連動。" },
-                { lvl: 5, name: "數據追蹤期", characteristic: "追蹤官網訪客行為，知道哪塊新布料獲得最多國外買家點擊。", tools: ["Google Analytics"], pain: "數據雖然多，但缺乏直觀解讀與趨勢分析。", action: "建立行銷成效視覺化儀表板。" },
-                { lvl: 6, name: "行銷戰情室", characteristic: "儀表板呈現各渠道 ROI、熱門關鍵字與地區流量分佈。", tools: ["Looker Studio"], pain: "產出多語系 SEO 文章的速度太慢。", action: "開始使用生成式 AI 輔助文案撰寫。" },
-                { lvl: 7, name: "AI 內容生成期", characteristic: "利用 AI 快速撰寫 SEO 部落格文章、社群貼文與多語系宣傳短文。", tools: ["Gemini", "Jasper"], pain: "AI 寫出的文章缺乏企業獨特語氣(Tone of Voice)。", action: "建置品牌專屬語料庫，訓練 AI 寫作風格。" },
-                { lvl: 8, name: "品牌內容大腦", characteristic: "行銷向 AI 提問：「幫我用 S.Cafe 的環保理念，寫一篇給歐洲市場的新聞稿」。", tools: ["NotebookLM"], pain: "行銷企劃仍依賴人工發想與市場敏銳度。", action: "使用 AI 爬蟲分析競爭對手與流行趨勢。" },
-                { lvl: 9, name: "趨勢預測行銷", characteristic: "AI 分析全球戶外服飾品牌的財報與貼文，預測下一季流行色並自動生成行銷企劃。", tools: ["AI 趨勢模型"], pain: "素材的排版發佈仍需人工操作各平台。", action: "授權 AI 自動排程與投放廣告。" },
-                { lvl: 10, name: "超個人化 Agent", characteristic: "AI 根據每個買家的瀏覽歷史，自動生成千人千面的動態網頁與專屬虛擬展間。", tools: ["多模態 AI Agent"], pain: "無。", action: "行銷團隊轉型為品牌戰略家與 AI 體驗設計師。" }
-            ],
-            "pr": [
-                { lvl: 1, name: "剪報與被動回應", characteristic: "人工收集報章雜誌的報導；平時被動等待媒體詢問才發言。", tools: ["紙本報紙", "Word"], pain: "無法即時掌握網路論壇上的負面評價。", action: "訂閱 Google Alerts 等基礎網路關鍵字通知。" },
-                { lvl: 2, name: "數位監測期", characteristic: "每天收到含有公司名稱的新聞連結 Email 彙整。", tools: ["Google Alerts"], pain: "信件太多，無法分辨哪些是重要新聞。", action: "導入專業的媒體監測系統整理聲量。" },
-                { lvl: 3, name: "聲量統計期", characteristic: "系統能統計每個月獲得多少篇媒體報導與曝光次數。", tools: ["媒體監測平台"], pain: "發佈新聞稿需人工翻譯成多國語言並逐一聯繫媒體。", action: "建立全球媒體聯絡人資料庫與群發工具。" },
-                { lvl: 4, name: "自動化發佈期", characteristic: "一鍵將公關稿件發送給全球指定線路的記者群。", tools: ["PR 平台"], pain: "難以量化公關報導對企業實際商譽的提升。", action: "整合社交媒體情緒分析工具。" },
-                { lvl: 5, name: "情緒感知期", characteristic: "系統能判斷網路對公司的討論是正面(ESG獲獎)還是負面(工安意外)。", tools: ["輿情系統"], pain: "遇到危機時，缺乏高階的統合視角與應對SOP。", action: "建立公關危機戰情視覺化看板。" },
-                { lvl: 6, name: "品牌戰情室", characteristic: "儀表板即時呈現品牌健康度、關鍵字關聯與競品聲量比較。", tools: ["Power BI"], pain: "撰寫長篇的永續報告(ESG)或高管演講稿極度耗時。", action: "引入生成式 AI 協助草擬稿件。" },
-                { lvl: 7, name: "AI 擬稿期", characteristic: "AI 協助撰寫 Hatsune Miku 虛擬代言演講稿或年度獲獎新聞稿初稿。", tools: ["Gemini"], pain: "AI 無法查核公司過去發佈過的確切財務數字或承諾。", action: "建置企業歷史新聞與財報知識庫 (RAG)。" },
-                { lvl: 8, name: "公關智庫大腦", characteristic: "公關向 AI 提問：「幫我整理過去三年我們在減碳議題上的所有公開發言」。", tools: ["NotebookLM"], pain: "危機發生時，仍依賴人工判斷如何回應最安全。", action: "訓練 AI 學習歷史危機處理案例與法務規範。" },
-                { lvl: 9, name: "危機預警預測", characteristic: "AI 監控全球供應鏈與環保法規動態，在負面新聞爆發前提前預警公關部門。", tools: ["預測性 AI"], pain: "回應媒體仍需人工批閱與發佈。", action: "授權 AI 在授權範圍內自動回覆標準化提問。" },
-                { lvl: 10, name: "AI 品牌發言人", characteristic: "虛擬公關 Agent 全天候監控全球輿情，自動攔截惡意不實訊息並即時生成最佳聲明稿。", tools: ["AI 虛擬人", "Agent"], pain: "無。", action: "公關團隊轉為企業價值塑造與危機防禦戰略者。" }
-            ],
-            "hr": [
-                { lvl: 1, name: "紙本考勤期", characteristic: "打卡鐘紙卡、手寫請假單；薪資用計算機加 Excel 結算。", tools: ["打卡鐘", "紙本單"], pain: "月底結薪瘋狂加班，人資變成純行政打雜。", action: "導入電子的考勤(HRM)或打卡系統。" },
-                { lvl: 2, name: "電子結算期", characteristic: "系統自動比對出缺勤，減少人工計算薪資的錯誤。", tools: ["HRM 系統"], pain: "員工要查特休或請假，還是要打電話問人資。", action: "推動員工自助系統 (ESS)，讓員工自行上網請假。" },
-                { lvl: 3, name: "員工自助期", characteristic: "員工透過網頁查詢薪資單與請假；人資開始使用求職平台招募。", tools: ["ESS", "求職網"], pain: "教育訓練(如 TPM)名單與成績仍用 Excel 獨立管理。", action: "將教育訓練紀錄整合至 HR 系統中。" },
-                { lvl: 4, name: "流程自動化", characteristic: "新人到職自動觸發 IT 開通帳號、總務準備座位與訓練推播。", tools: ["自動化腳本"], pain: "請假系統只有電腦版，現場作業員使用不便。", action: "開發或導入手機版 HR App (如 AppSheet 開發的請假單)。" },
-                { lvl: 5, name: "行動人資期", characteristic: "現場員工可用手機 App 請假；主管用手機直接簽核。", tools: ["HR App"], pain: "人資主管無法即時掌握全公司的離職率或人力缺口。", action: "建立人力資源視覺化儀表板。" },
-                { lvl: 6, name: "HR 戰情室", characteristic: "儀表板呈現各部門流動率、加班費趨勢與訓練達成率。", tools: ["Power BI"], pain: "招募時看履歷、排面試佔用大量時間。", action: "開始測試 AI 協助篩選履歷或生成職缺描述 (JD)。" },
-                { lvl: 7, name: "AI 招募輔助", characteristic: "AI 一鍵生成專業的職缺文案；自動整理面試錄音摘要。", tools: ["Gemini"], pain: "員工依然常打電話詢問勞基法或公司福利規定。", action: "建置公司內部 HR 規章與勞基法知識庫。" },
-                { lvl: 8, name: "HR 規章大腦", characteristic: "員工向 AI 客服提問：「我產假有幾天？如何申請補助？」獲得秒回。", tools: ["NotebookLM"], pain: "人才流失往往是「事後」才發現，難以挽留。", action: "導入預測模型分析員工行為與離職傾向。" },
-                { lvl: 9, name: "預測型留才", characteristic: "AI 偵測到某關鍵人才加班異常且請假頻繁，提前向主管發出流失預警。", tools: ["預測性 HR 模型"], pain: "現場排班仍依賴課長的經驗，難以最優化。", action: "授權 AI 結合產線排程自動生成最佳班表。" },
-                { lvl: 10, name: "全方位 AI 培力", characteristic: "AI 代理人根據員工績效與公司目標，自動為每個人量身訂製職涯發展與訓練課程。", tools: ["AI Agent"], pain: "無。", action: "人資團隊轉型為組織心理學家與企業文化塑造者。" }
-            ],
-            "finance": [
-                { lvl: 1, name: "人工記帳期", characteristic: "紙本發票與傳票滿天飛；財報仰賴純手工 Excel 編製。", tools: ["紙本憑證", "計算機"], pain: "查帳困難，月底結帳耗時長達十幾天。", action: "強制推動憑證電子化與 ERP 帳務模組導入。" },
-                { lvl: 2, name: "ERP 登錄期", characteristic: "所有傳票與分錄都在 ERP 中鍵入，可產出標準財報。", tools: ["ERP 財務模組"], pain: "請款與對帳仍需核對大量實體單據。", action: "建立電子表單與 ERP 之間的資料拋轉。" },
-                { lvl: 3, name: "跨系統勾稽期", characteristic: "透過進階 Excel 或系統功能，自動比對銀行流水與 ERP 應收/應付帳款。", tools: ["進階 Excel"], pain: "跨國子公司(如海外辦事處)的帳務整併複雜易錯。", action: "評估導入 RPA 處理例行性帳務整併與報稅表單。" },
-                { lvl: 4, name: "RPA 自動化", characteristic: "軟體機器人每月自動登入銀行系統抓取明細並自動生成分錄。", tools: ["UiPath", "VBA"], pain: "高階主管要看報表，必須等財務部人工匯出整理。", action: "將財務數據連接至雲端視覺化平台。" },
-                { lvl: 5, name: "雲端財務看板", characteristic: "各部門主管可即時查閱自身部門的預算消耗與費用明細。", tools: ["雲端報表"], pain: "缺乏對公司整體現金流的動態掌握。", action: "建立高階主管專屬的財務戰情儀表板。" },
-                { lvl: 6, name: "財務戰情室", characteristic: "儀表板即時呈現應收帳款天數(DSO)、庫存週轉率與即時毛利分析。", tools: ["Power BI"], pain: "只能分析歷史數據，編列年度預算依然耗時費力。", action: "引入生成式 AI 協助分析法規或草擬查核報告。" },
-                { lvl: 7, name: "AI 報告輔助", characteristic: "AI 協助稽核部門快速審閱合約是否有稅務風險；輔助撰寫財報附註說明。", tools: ["Gemini"], pain: "AI 無法準確回答公司內部的歷史財報細節。", action: "建置企業財務報表與稅務法規的專屬知識庫。" },
-                { lvl: 8, name: "財務治理大腦", characteristic: "CFO 向 AI 提問：「幫我對比去年與今年 Q1 在染料採購上的成本差異原因」。", tools: ["NotebookLM"], pain: "預測未來的現金流缺口仍依賴財務長的直覺。", action: "導入 ML 預測模型，結合匯率與訂單預測現金流。" },
-                { lvl: 9, name: "動態風險預測", characteristic: "AI 預判未來三個月可能因匯率波動或客戶延遲付款導致的資金缺口，並發出預警。", tools: ["風險預測模型"], pain: "預算超支時仍需人工介入凍結。", action: "授權 AI 在特定規則下動態調整部門預算額度。" },
-                { lvl: 10, name: "自動化內控 Agent", characteristic: "AI 代理持續進行 24H 內部稽核，自動防堵異常報銷，並提供最佳的避險投資建議。", tools: ["AI Agent"], pain: "無。", action: "財務團隊轉為企業價值投資分析與資本戰略家。" }
-            ],
-            "it": [
-                { lvl: 1, name: "救火維修期", characteristic: "IT 人員每天被電話追著跑，處理修電腦、印表機卡紙與網路斷線。", tools: ["電話", "螺絲起子"], pain: "沒有紀錄，同樣的問題重複發生；IT 淪為工具人。", action: "導入基礎的電子表單作為報修系統。" },
-                { lvl: 2, name: "電子派單期", characteristic: "員工透過網頁或 Excel 填寫報修單，IT 依序處理。", tools: ["Google Forms"], pain: "使用者亂填問題(如：電腦壞了)，IT 仍需打電話確認。", action: "建立標準化問題分類(Ticketing System)。" },
-                { lvl: 3, name: "工單追蹤期", characteristic: "使用專業工單系統追蹤報修處理時間(SLA)與軟硬體資產。", tools: ["Jira", "ITSM"], pain: "ERP 系統(TIPTOP)撈資料的需求多，IT 寫 SQL 寫到手軟。", action: "開發自動化腳本或排程報表，減輕撈資料負擔。" },
-                { lvl: 4, name: "腳本自動化", characteristic: "排程腳本自動備份資料庫、自動化派發權限與生成例行報表。", tools: ["Python", "Shell"], pain: "各部門自己亂買軟體，產生影子 IT (Shadow IT) 問題。", action: "統一全公司的數位工具，並開發雲端入口網。" },
-                { lvl: 5, name: "企業入口網期", characteristic: "利用 AppSheet 或 Workspace 建立統一入口，整合報修、請假與系統登入。", tools: ["AppSheet"], pain: "無法一眼看清全廠區網路設備與伺服器的健康狀態。", action: "建立 IT 基礎設施監控視覺化看板。" },
-                { lvl: 6, name: "IT 戰情室", characteristic: "儀表板即時監控伺服器負載、網路流量異常與資安攔截次數。", tools: ["Grafana", "Power BI"], pain: "開發新系統或 App 時，撰寫程式碼耗費大量時間。", action: "引入 AI 程式碼輔助工具提升開發效率。" },
-                { lvl: 7, name: "AI 程式輔助", characteristic: "IT 使用 AI 自動生成 AppSheet 邏輯、編寫 SQL 語法與解釋舊代碼。", tools: ["Gemini", "GitHub Copilot"], pain: "員工遇到簡單系統操作問題依然習慣找 IT 解決。", action: "將所有系統操作手冊(SOP)建置為 IT 客服知識庫。" },
-                { lvl: 8, name: "IT 支援大腦", characteristic: "員工向 AI 詢問：「如何重設 ERP 密碼？」AI 秒回並提供圖文教學。", tools: ["NotebookLM", "Glean"], pain: "伺服器當機通常是死機了才發出告警。", action: "導入 AI AIOps 模型預測硬體壽命與異常流量。" },
-                { lvl: 9, name: "預測性維運", characteristic: "AI 在硬碟損壞或遭受駭客攻擊前預判異常行為，自動隔離風險設備。", tools: ["AIOps"], pain: "資安威脅防禦策略仍需人工設定與更新。", action: "授權 AI 自動撰寫並部署防禦腳本。" },
-                { lvl: 10, name: "自主修復架構", characteristic: "系統遭遇異常負載時自主擴容、遭受攻擊時自主修復，IT 實現全自動駕駛。", tools: ["自癒型架構", "Agent"], pain: "無。", action: "IT 團隊轉型為企業架構師與新興科技技術總監。" }
-            ],
-            "gm": [
-                { lvl: 1, name: "被動聽報期", characteristic: "總經理依賴各部門每月提交的紙本或 PPT 報告了解營運狀況。", tools: ["PPT", "紙本報告"], pain: "數據嚴重滯後，看到虧損時已經是下個月初。", action: "要求核心部門提交電子化數據源。" },
-                { lvl: 2, name: "試算表統籌期", characteristic: "幕僚單位使用 Excel 彙整各部資料，編製每月營運檢討報告。", tools: ["進階 Excel"], pain: "各部門數據打架(業務數字與財務對不上)。", action: "確立單一真實數據源(SSOT)，統一計算邏輯。" },
-                { lvl: 3, name: "數據對接期", characteristic: "透過系統拉取主要指標(KPI)，減少幕僚人工做報表的時間。", tools: ["ERP 報表"], pain: "永續發展(ESG)碳盤查數據仍散落在各廠區水電帳單中。", action: "推動碳排放數據的數位化記錄與自動化收集。" },
-                { lvl: 4, name: "關鍵指標自動化", characteristic: "系統自動計算並寄送每日業績、產量與異常客訴給高階主管。", tools: ["自動化腳本"], pain: "數字缺乏互動性，無法往下鑽取(Drill-down)看細節。", action: "導入商業智慧(BI)工具打造高階戰情室。" },
-                { lvl: 5, name: "高階戰情室", characteristic: "總經理隨時打開平板，即時看到全集團營收、稼動率與碳排追蹤。", tools: ["Power BI"], pain: "儀表板只能顯示現狀，無法模擬改變策略後的結果。", action: "整合外部市場大數據，為預測做準備。" },
-                { lvl: 6, name: "多維度決策期", characteristic: "整合供應鏈、財務與市場數據，進行跨維度的總體營運健康度分析。", tools: ["Tableau"], pain: "撰寫年度致股東報告書或 ESG 永續報告曠日廢時。", action: "引入生成式 AI 協助草擬企業報告。" },
-                { lvl: 7, name: "AI 智囊輔助", characteristic: "AI 協助分析競爭對手財報重點、草擬永續發展報告書架構。", tools: ["Gemini"], pain: "AI 缺乏公司過往十年的決策脈絡與董事會重點。", action: "將歷年會議紀錄與營運計畫建置為高階知識庫。" },
-                { lvl: 8, name: "戰略智庫大腦", characteristic: "總經理提問：「分析過去三次擴廠計畫的實際 ROI 誤差」，AI 即刻統整報告。", tools: ["NotebookLM"], pain: "重大投資決策仍高度依賴經營層的直覺風險判斷。", action: "導入戰略級沙盤推演模型(Digital Twin)。" },
-                { lvl: 9, name: "動態戰略預測", characteristic: "AI 模擬「若調漲產品售價 5% 且碳費開徵，對集團毛利的影響」，輔助決策。", tools: ["預測模擬模型"], pain: "跨國子公司治理與資源調度仍需頻繁的高階會議。", action: "授權 AI 在營運規則下進行微觀資源調度。" },
-                { lvl: 10, name: "AI 企業副駕", characteristic: "超級 AI 代理實時監控全球經濟與內部營運，自主提出併購、轉型與資源重組的戰略建議。", tools: ["企業戰略 Agent"], pain: "無。", action: "總經理室專注於企業願景塑造、倫理把關與創新突破。" }
-            ],
-            "production": [
-                { lvl: 1, name: "白板與手抄期", characteristic: "現場產量、異常停機與交班事項完全依賴白板記錄與口頭交代。", tools: ["白板", "手寫日報表"], pain: "交接容易漏訊；文書需耗費大量時間將手抄紙本打字輸入電腦。", action: "導入電子表單取代手抄生產日報表。" },
-                { lvl: 2, name: "單機電子登錄", characteristic: "現場文書將產量錄入現場的共用電腦 Excel 存檔。", tools: ["基礎 Excel"], pain: "辦公室(PMC)與現場的生產數據不一致，經常需要打電話對帳。", action: "建立統一的雲端共享資料夾存放日報表。" },
-                { lvl: 3, name: "資料連動期", characteristic: "報表間具備公式連結，可自動計算當班機台稼動率。", tools: ["進階 Excel"], pain: "Excel 公式易被現場人員誤刪毀損；大檔開啟速度慢。", action: "導入無代碼工具開發專屬的「行動報工 App」。" },
-                { lvl: 4, name: "行動報工期", characteristic: "現場操作員用平板或手機 App 刷條碼回報開工、完工與停機原因。", tools: ["AppSheet"], pain: "操作員有時會忘記刷條碼，導致數據依然有時間差。", action: "將機台控制系統(PLC)數據直連，減少人工錄入。" },
-                { lvl: 5, name: "物聯網實時監控", characteristic: "機台運轉參數(如車速、溫度)與報工數據即時連線，生產看板透明化。", tools: ["IoT", "Looker Studio"], pain: "數據量大，課長難以一眼抓出真正的關鍵瓶頸機台。", action: "設定關鍵參數的自動告警條件(如：停機超過10分鐘亮紅燈)。" },
-                { lvl: 6, name: "視覺化決策期", characteristic: "透過儀表板進行現場早會，針對昨日異常點精準檢討調度。", tools: ["Power BI"], pain: "無法預知即將發生的原料品質變異或機台故障。", action: "整理各機台的故障排除 SOP 準備導入 AI。" },
-                { lvl: 7, name: "AI 輔助分析期", characteristic: "AI 協助文書快速撰寫生產週報、翻譯機台原廠英文維修手冊。", tools: ["Gemini"], pain: "通用 AI 未能結合現場機台過去的維修與生產歷史數據。", action: "建置「現場 RAG 知識大腦」，涵蓋機台履歷與 SOP。" },
-                { lvl: 8, name: "現場知識智庫", characteristic: "課長向 AI 詢問：「某染機最近色花異常，過去更換哪些零件後解決過？」。", tools: ["NotebookLM"], pain: "AI 僅能給出維修建議，無法主動優化現場排班與機台派工。", action: "收集歷史產速與品質數據，訓練預測模型。" },
-                { lvl: 9, name: "預測型生產期", characteristic: "AI 預判今日溫濕度與原料品質對加工穩定性的影響，建議微調參數。", tools: ["ML 模型"], pain: "仍需課長手動同意並調整排班與換料順序。", action: "授權 AI 自動調整次優級排程與派發維修工單。" },
-                { lvl: 10, name: "智能自主工廠", characteristic: "系統自主處理日常異常調度、預防性維護派工，設備實現自我優化。", tools: ["AI Agent", "數位孿生"], pain: "無。", action: "現場課長與文書轉型為戰略監控者與系統優化師。" }
-            ]
-        };
+    <section class="grid-2">
+      <article class="card">
+        <h3>品牌預測明細（USD B）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>基準值（最近可得）</th>
+                <th>2026E</th>
+                <th>2027E</th>
+                <th>2028E</th>
+                <th>2026-2028 CAGR</th>
+              </tr>
+            </thead>
+            <tbody id="forecastBody"></tbody>
+          </table>
+        </div>
+      </article>
 
-        function renderSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            matrixData.forEach(cat => {
-                const group = document.createElement('div');
-                group.className = 'nav-group';
-                group.innerHTML = `<div class="nav-group-title">${cat.category}</div>`;
-                
-                cat.depts.forEach(dept => {
-                    const btn = document.createElement('button');
-                    btn.className = 'dept-btn';
-                    btn.innerText = dept.name;
-                    btn.onclick = () => selectDept(dept, btn);
-                    group.appendChild(btn);
-                });
-                sidebar.appendChild(group);
-            });
+      <article class="card">
+        <h3>判讀重點</h3>
+        <ul class="muted">
+          <li><strong>Arc'teryx</strong>：技術服飾與 DTC 擴店帶動高成長，預測仍領先。</li>
+          <li><strong>Salomon</strong>：鞋類突破 USD 1B 後，越野/戶外鞋型仍有擴張空間。</li>
+          <li><strong>The North Face</strong>：規模最大，預測呈穩健上行。</li>
+          <li><strong>Columbia</strong>：2026 指引偏保守，改善節奏由行銷與新品推進。</li>
+          <li><strong>Timberland</strong>：Outdoor 組合內維持恢復型成長。</li>
+        </ul>
+      </article>
+    </section>
+
+    <h2 class="section-title">全球可用資源整理（網站 / 財報 / 預測）</h2>
+    <section class="card resources">
+      <h3>A. 品牌官網與投資人資訊（優先）</h3>
+      <ul>
+        <li><a href="https://www.vfc.com/investors" target="_blank" rel="noopener">VF Corp 投資人關係（The North Face / Timberland）</a></li>
+        <li><a href="https://investor.columbia.com/" target="_blank" rel="noopener">Columbia Sportswear 投資人關係</a></li>
+        <li><a href="https://investors.amersports.com/" target="_blank" rel="noopener">Amer Sports 投資人關係（Arc'teryx / Salomon）</a></li>
+        <li><a href="https://www.thenorthface.com/" target="_blank" rel="noopener">The North Face 官網</a></li>
+        <li><a href="https://arcteryx.com/" target="_blank" rel="noopener">Arc'teryx 官網</a></li>
+        <li><a href="https://www.columbia.com/" target="_blank" rel="noopener">Columbia 官網</a></li>
+        <li><a href="https://www.salomon.com/" target="_blank" rel="noopener">Salomon 官網</a></li>
+        <li><a href="https://www.timberland.com/" target="_blank" rel="noopener">Timberland 官網</a></li>
+      </ul>
+
+      <h3>B. 核心財報 / 新聞稿（本頁建模直接用）</h3>
+      <ul>
+        <li><a href="https://www.vfc.com/investors/financial-information/sec-filings/content/0001193125-25-137393/d907402dars.pdf" target="_blank" rel="noopener">VF 2025 Form 10-K（The North Face +1%、Timberland +3%）</a></li>
+        <li><a href="https://investor.columbia.com/news-events/press-releases/detail/383/columbia-sportswear-company-reports-fourth-quarter-and-full" target="_blank" rel="noopener">Columbia FY2025 結果與 FY2026 展望（1%~3% 成長）</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1050797/000105079726000028/colm-20251231.htm" target="_blank" rel="noopener">Columbia 2025 Form 10-K（品牌結構）</a></li>
+        <li><a href="https://www.amersports.com/newsroom/amer-sports-publishes-annual-report-for-fiscal-year-2024/" target="_blank" rel="noopener">Amer Sports 2024 年報摘要（Arc'teryx & Salomon 里程碑）</a></li>
+        <li><a href="https://investors.amersports.com/news/financial-news/news-details/2025/Amer-Sports-Reports-Fourth-Quarter-and-Fiscal-Year-2024-Financial-Results-and-Provides-2025-Outlook/default.aspx" target="_blank" rel="noopener">Amer Sports FY2024 業績與 2025 Outlook</a></li>
+      </ul>
+
+      <h3>C. 產業規模參考（防水透濕 / 貼合布）</h3>
+      <ul>
+        <li><a href="https://www.mordorintelligence.com/industry-reports/waterproof-breathable-textiles-market" target="_blank" rel="noopener">Mordor Intelligence：Waterproof Breathable Textiles Market</a></li>
+        <li><a href="https://www.grandviewresearch.com/industry-analysis/waterproof-breathable-textiles-industry" target="_blank" rel="noopener">Grand View Research：Waterproof Breathable Textiles Market</a></li>
+      </ul>
+      <p class="footnote">建議你下一步加購可下載版完整報告（含區域/通路拆分），可直接餵給你下一版模型（保守/基準/積極三情境）。</p>
+    </section>
+  </div>
+
+  <script>
+    const forecastRows = [
+      { brand: "The North Face", base: 3.70, y2026: 3.89, y2027: 4.13, y2028: 4.38, note: "以 VF FY2025 +1% 與區域動能推估" },
+      { brand: "Columbia", base: 2.97, y2026: 3.03, y2027: 3.15, y2028: 3.29, note: "納入公司 2026 指引 1%-3%" },
+      { brand: "Arc'teryx", base: 2.00, y2026: 2.30, y2027: 2.65, y2028: 2.97, note: "2024 年破 20 億美元後的中高成長" },
+      { brand: "Timberland", base: 1.61, y2026: 1.69, y2027: 1.80, y2028: 1.91, note: "以 VF FY2025 +3% 為基礎" },
+      { brand: "Salomon (Footwear)", base: 1.00, y2026: 1.12, y2027: 1.23, y2028: 1.34, note: "2024 鞋類破 10 億美元，延續擴張" }
+    ];
+
+    function cagr(start, end, years = 2) {
+      return ((Math.pow(end / start, 1 / years) - 1) * 100).toFixed(1);
+    }
+
+    const tbody = document.getElementById("forecastBody");
+    forecastRows.forEach(row => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${row.brand}</strong><br><span class="muted" style="font-size:.82rem">${row.note}</span></td>
+        <td>${row.base.toFixed(2)}</td>
+        <td>${row.y2026.toFixed(2)}</td>
+        <td>${row.y2027.toFixed(2)}</td>
+        <td>${row.y2028.toFixed(2)}</td>
+        <td class="pos">+${cagr(row.y2026, row.y2028)}%</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const labels = ["2026E", "2027E", "2028E"];
+    const chartDatasets = [
+      { label: "The North Face", data: [3.89, 4.13, 4.38], borderColor: "#1d4ed8", backgroundColor: "#1d4ed8" },
+      { label: "Columbia", data: [3.03, 3.15, 3.29], borderColor: "#0ea5e9", backgroundColor: "#0ea5e9" },
+      { label: "Arc'teryx", data: [2.30, 2.65, 2.97], borderColor: "#0f766e", backgroundColor: "#0f766e" },
+      { label: "Timberland", data: [1.69, 1.80, 1.91], borderColor: "#d97706", backgroundColor: "#d97706" },
+      { label: "Salomon (Footwear)", data: [1.12, 1.23, 1.34], borderColor: "#7c3aed", backgroundColor: "#7c3aed" }
+    ].map(d => ({ ...d, tension: 0.25, fill: false }));
+
+    new Chart(document.getElementById("brandChart"), {
+      type: "line",
+      data: { labels, datasets: chartDatasets },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: { callbacks: { label: c => `${c.dataset.label}: USD ${c.raw.toFixed(2)}B` } }
+        },
+        scales: {
+          y: {
+            title: { display: true, text: "USD (Billion)" },
+            beginAtZero: true,
+            grid: { color: "#e2e8f0" }
+          },
+          x: { grid: { color: "#f1f5f9" } }
         }
-
-        function selectDept(dept, btnElement) {
-            document.querySelectorAll('.dept-btn').forEach(b => b.classList.remove('active'));
-            if(btnElement) btnElement.classList.add('active');
-
-            const header = document.getElementById('content-header');
-            const grid = document.getElementById('level-grid');
-            
-            header.innerHTML = `<h1>${dept.name}</h1><p>${dept.desc}</p>`;
-            grid.innerHTML = '';
-
-            // 使用 dept.id 精準抓取該部門專屬的 10 級資料
-            const levels = levelDataSets[dept.id];
-            const phases = ["階段一：基礎數位化", "階段二：自動化與流程優化", "階段三：AI 增強與知識內化", "階段四：智能自主化"];
-
-            levels.forEach((lvl, idx) => {
-                if(idx === 0) insertPhase(phases[0]);
-                if(idx === 3) insertPhase(phases[1]);
-                if(idx === 6) insertPhase(phases[2]);
-                if(idx === 8) insertPhase(phases[3]);
-
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = `
-                    <div class="card-top"></div>
-                    <div class="card-body">
-                        <span class="lvl-tag">LEVEL ${lvl.lvl}</span>
-                        <h2 class="card-title">${lvl.name}</h2>
-                        <div class="section"><span class="section-label">📂 門檻特徵</span><div class="section-text">${lvl.characteristic}</div></div>
-                        <div class="section"><span class="section-label">🛠️ 主要工具</span><div class="tag-wrap">${lvl.tools.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
-                        <div class="section"><span class="section-label">⚠️ 當前痛點</span><div class="pain-points"><ul><li>${lvl.pain}</li></ul></div></div>
-                        <div class="action-box">
-                            <div class="action-title">🚀 進階 Lv.${lvl.lvl < 10 ? lvl.lvl + 1 : 10} 關鍵行動</div>
-                            <div class="action-text">${lvl.action}</div>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-
-            function insertPhase(title) {
-                const div = document.createElement('div');
-                div.className = 'phase-header';
-                div.innerText = title;
-                grid.appendChild(div);
-            }
-        }
-
-        window.onload = () => {
-            renderSidebar();
-            // 預設選中第一個分類的第一個部門 (PMC部)
-            const firstBtn = document.querySelector('.dept-btn');
-            const firstDept = matrixData[0].depts[0];
-            selectDept(firstDept, firstBtn);
-        };
-    </script>
+      }
+    });
+  </script>
 </body>
 </html>
